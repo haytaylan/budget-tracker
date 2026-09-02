@@ -19,6 +19,7 @@ const assemble = (overrides: Partial<Parameters<typeof assembleNetWorthPoint>[0]
     loanMinor: asMinorUnits(0),
     portfolioMinor: asMinorUnits(0),
     vehicleMinor: asMinorUnits(0),
+    propertyMinor: asMinorUnits(0),
     ventureMinor: asMinorUnits(0),
     ...overrides,
   });
@@ -85,12 +86,19 @@ describe('assembleNetWorthPoint', () => {
       assetAccounts: split(0, 100),
       portfolioMinor: asMinorUnits(200),
       vehicleMinor: asMinorUnits(300),
+      propertyMinor: asMinorUnits(500),
       ventureMinor: asMinorUnits(400),
     });
 
-    expect(point.assets).toEqual({ cash: 100, investments: 200, vehicles: 300, ventures: 400 });
-    expect(point.assetsTotal).toBe(1000);
-    expect(point.netWorth).toBe(1000);
+    expect(point.assets).toEqual({
+      cash: 100,
+      investments: 200,
+      vehicles: 300,
+      properties: 500,
+      ventures: 400,
+    });
+    expect(point.assetsTotal).toBe(1500);
+    expect(point.netWorth).toBe(1500);
   });
 
   it('nets assets against liabilities in net worth', () => {
@@ -116,6 +124,7 @@ const _minor: MinorUnits = assembleNetWorthPoint({
   loanMinor: asMinorUnits(0),
   portfolioMinor: asMinorUnits(0),
   vehicleMinor: asMinorUnits(0),
+  propertyMinor: asMinorUnits(0),
   ventureMinor: asMinorUnits(0),
 }).netWorth;
 void _minor;

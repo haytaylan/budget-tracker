@@ -329,6 +329,7 @@ interface CombinedBalanceHistoryItemApiResponse {
   portfoliosBalance: number;
   venturesBalance: number;
   vehiclesBalance: number;
+  propertiesBalance: number;
   loansBalance: number;
   totalBalance: number;
 }
@@ -351,6 +352,7 @@ export function serializeCombinedBalanceHistory({
     portfoliosBalance: toDecimal(item.portfoliosBalance),
     venturesBalance: toDecimal(item.venturesBalance),
     vehiclesBalance: toDecimal(item.vehiclesBalance),
+    propertiesBalance: toDecimal(item.propertiesBalance),
     loansBalance: toDecimal(item.loansBalance),
     totalBalance: toDecimal(item.totalBalance),
   }));

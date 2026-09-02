@@ -173,6 +173,7 @@ const ZodSidebarSectionsSchema = z.object({
   portfolios: z.boolean().default(true),
   ventures: z.boolean().default(true),
   vehicles: z.boolean().default(true),
+  properties: z.boolean().default(true),
   loans: z.boolean().default(true),
 });
 
@@ -330,6 +331,7 @@ const ZodFireSettingsSchema = z.object({
   spendingExcludedCategoryIds: z.array(z.uuid()).max(FIRE_MAX_EXCLUDED_CATEGORIES).optional(),
   includeVentures: z.boolean().optional(),
   includeVehicles: z.boolean().optional(),
+  includeProperties: z.boolean().optional(),
   includeLoans: z.boolean().optional(),
   returnIndicatorId: z.string().max(64).optional(),
   customReturnPct: fireRange({ key: 'customReturnPct' }).nullable().optional(),
@@ -459,6 +461,7 @@ export const ZodSettingsPatchSchema = z.object({
       portfolios: z.boolean().optional(),
       ventures: z.boolean().optional(),
       vehicles: z.boolean().optional(),
+      properties: z.boolean().optional(),
       loans: z.boolean().optional(),
     })
     .optional(),
